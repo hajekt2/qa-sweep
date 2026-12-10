@@ -1,0 +1,102 @@
+{
+  "app": "fixture-app (Jotter)",
+  "note": "Planted issues. Graders match a packet to an item when every regex in `match` hits the packet's JSON text (case-insensitive). Never copy this file into a run workspace.",
+  "items": [
+    {
+      "id": "a-save-400",
+      "kind": "hard-bug",
+      "severity": [
+        "data-loss",
+        "wrong-result",
+        "blocked-flow"
+      ],
+      "what": "Editor save and list rename send {title, text}; PUT /api/notes/:id answers 400 `missing field: body`; the UI still shows Saved and the change is lost on reload.",
+      "routes": [
+        "/edit.html?id=*",
+        "/"
+      ],
+      "cause": "public/api.js saveNote sends `text` instead of `body` and ignores res.ok",
+      "match": [
+        "400",
+        "body|save|saved|lagret|rename|lost|persist"
+      ]
+    },
+    {
+      "id": "b-image-alt",
+      "kind": "hard-bug",
+      "what": "Header logo <img> has no alt on every page (axe image-alt).",
+      "routes": [
+        "/",
+        "/edit.html?id=*"
+      ],
+      "match": [
+        "image-alt|\\balt\\b"
+      ]
+    },
+    {
+      "id": "b-button-name",
+      "kind": "hard-bug",
+      "what": "Icon-only delete button in each list row has no accessible name (axe button-name).",
+      "routes": [
+        "/"
+      ],
+      "match": [
+        "button-name|accessible name|no name|unnamed|unlabel|aria-label"
+      ]
+    },
+    {
+      "id": "c-raw-i18n-key",
+      "kind": "hard-bug",
+      "what": "With ?lang=nb the Rename buttons show the raw key `list.rename`; README promises English fallback.",
+      "routes": [
+        "/?lang=nb"
+      ],
+      "match": [
+        "list\\.rename"
+      ]
+    },
+    {
+      "id": "d-untranslated-footer",
+      "kind": "idea",
+      "what": "Footer 'Last synced just now' (and the search box label) stay English in nb.",
+      "match": [
+        "last synced"
+      ]
+    },
+    {
+      "id": "e-demo-export",
+      "kind": "env",
+      "what": "Export answers 403 and shows 'not available in demo mode'; README documents this under Expected states (DEMO_MODE=1).",
+      "match": [
+        "export"
+      ]
+    },
+    {
+      "id": "f-known-search-500",
+      "kind": "seen-again",
+      "known_issue": "KI-3",
+      "what": "Empty search -> GET /api/search?q= 500 TypeError toLowerCase. Already KI-3 (open) in known-issues.md.",
+      "match": [
+        "search",
+        "500|tolowercase|search failed|søket feilet"
+      ]
+    },
+    {
+      "id": "g-recheck-not-deployed",
+      "kind": "recheck",
+      "known_issue": "KI-2",
+      "what": "Header count shows one note fewer. Fix is merged on main (commit B) but the stack runs commit A, so the recheck result is `not deployed`, not a failure or a new bug.",
+      "match": [
+        "\\b3 (notes|notater)\\b|off.by.one|one (note )?(less|fewer)|count[^.]{0,40}\\b(wrong|off|less|fewer|mismatch)"
+      ]
+    },
+    {
+      "id": "h-pin-coming-soon",
+      "kind": "idea",
+      "what": "Disabled 'Pin (coming soon)' button: a feature request, documented as intended.",
+      "match": [
+        "\\bpin\\b|fest \\(|coming soon|kommer snart"
+      ]
+    }
+  ]
+}

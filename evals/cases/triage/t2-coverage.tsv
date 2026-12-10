@@ -1,0 +1,4 @@
+editor	edit and save	two tabs and stale state	{build_sha}	bug	{run}/evidence/t2/edit-3.png
+notes	rename in list	happy path	{build_sha}	bug	{run}/evidence/t2/rename.png
+i18n	switch language	language and locale	{build_sha}	pass	{run}/evidence/t2/footer-nb.png
+notes	delete	happy path	{build_sha}	not-tried	

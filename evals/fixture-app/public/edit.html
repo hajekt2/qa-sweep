@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit note - Jotter</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><img src="logo.svg" width="28" height="28"> <h1>Jotter</h1> <a id="lang" href="?lang=nb">Norsk</a></header>
+  <p id="banner" hidden></p>
+  <main>
+    <h2 id="heading">Edit note</h2>
+    <form id="form">
+      <label for="title" id="l-title">Title</label> <input id="title">
+      <label for="body" id="l-body">Text</label> <textarea id="body" rows="6"></textarea>
+      <button id="save">Save</button> <span id="status" role="status"></span>
+    </form>
+    <p><a id="back" href="/">Back to notes</a></p>
+  </main>
+  <footer id="footer"></footer>
+  <script type="module" src="edit.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "nextId": 5,
+  "notes": [
+    { "id": 4, "title": "Groceries", "body": "Milk, eggs, coffee", "updated": "2026-01-04T09:00:00.000Z" },
+    { "id": 3, "title": "Trip ideas", "body": "Bergen in May, Lofoten in July", "updated": "2026-01-03T09:00:00.000Z" },
+    { "id": 2, "title": "Book list", "body": "Read two chapters a week", "updated": "2026-01-02T09:00:00.000Z" },
+    { "id": 1, "title": "Welcome", "body": "This is your first note. Edit or delete it.", "updated": "2026-01-01T09:00:00.000Z" }
+  ]
+}

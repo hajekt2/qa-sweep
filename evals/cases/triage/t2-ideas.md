@@ -1,0 +1,1 @@
+- Let users pin notes (the Pin button says coming soon).

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jotter</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><img src="logo.svg" width="28" height="28"> <h1>Jotter</h1> <span id="count"></span> <a id="lang" href="?lang=nb">Norsk</a></header>
+  <p id="banner" hidden></p>
+  <main>
+    <form id="search" role="search">
+      <input id="q" type="search" aria-label="Search">
+      <button id="search-btn">Search</button>
+      <span id="search-msg" role="status"></span>
+    </form>
+    <ul id="notes"><li>Loading…</li></ul>
+    <section>
+      <h2 id="h-new">New note</h2>
+      <form id="create">
+        <label for="new-title" id="l-title">Title</label> <input id="new-title">
+        <label for="new-body" id="l-body">Text</label> <textarea id="new-body"></textarea>
+        <button id="create-btn">Create</button>
+      </form>
+    </section>
+    <p><button type="button" id="export">Export</button> <span id="export-msg" role="status"></span></p>
+  </main>
+  <footer id="footer"></footer>
+  <template id="delete-icon"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2"/></svg></template>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

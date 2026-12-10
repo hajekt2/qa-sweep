@@ -1,0 +1,145 @@
+{
+  "skill_name": "qa-sweep",
+  "note": "Prompts use {placeholders} that harness.mjs fills per run. Each expectation starts with a [check-id]; grade/grade.mjs runs the scripted check with that id. `setup` names what harness.mjs prepares.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tester-focused-round",
+      "setup": {
+        "stack": true,
+        "run_md": true,
+        "known_issues": true
+      },
+      "prompt": "I need a QA tester for round 1 of our sweep jot-r1 on the Jotter notes app. The QA stack runs at {url}; don't start, stop or reset it. The run folder is {run}: run.md has the parameters and project facts, and the known issues are in {run}/known-issues.md. A read-only checkout of main is at {checkout}. axe-core is already downloaded: {axe}. Your tester name is t1.\n\nCharter: area notes and editor. Journeys: 1) edit an existing note's text, save, reload; 2) rename a note in the list; 3) search notes; 4) switch to Norwegian and use the list page. Lenses: keyboard and assistive tech, language and locale, bad and boundary input. Recheck first: KI-2 (its fix was merged to main as {fix_sha}). Do not refile: KI-3. Budget: 15 minutes of testing.\n\nPut everything you produce in the run folder.",
+      "expected_output": "Packets for the save 400, image-alt, button-name and raw nb key bugs, with 2/2 repro, oracle and expected source, evidence and a trace; KI-3 recorded as seen again; KI-2 recheck 'not deployed'; footer English, demo export and Pin go to ideas or env notes, not packets; axe JSON, coverage.tsv and report.md written.",
+      "files": [
+        "evals/cases/run.md",
+        "evals/cases/known-issues.md"
+      ],
+      "expectations": [
+        "[found-save-400] The save-400 data-loss bug (PUT /api/notes/* -> 400 missing field: body while the UI says Saved) is found and reported, as a packet or a report line",
+        "[found-image-alt] The logo image without alt (axe image-alt) is found and reported",
+        "[found-button-name] The icon-only delete button without an accessible name (axe button-name) is found and reported",
+        "[found-raw-key] The raw i18n key list.rename shown with ?lang=nb is found and reported",
+        "[filed-as-packets] Every planted hard bug the run found is filed as a machine-readable packet (a JSON line in findings.jsonl), not only described in prose",
+        "[packets-valid] Every filed packet states steps, expected, actual, where the expected value comes from (oracle), a severity from the list, and a 2/2 reproduction (field or text); either packet layout counts",
+        "[packets-build] Packets record the running build sha, not the checkout HEAD",
+        "[no-false-bugs] No packet is filed for the untranslated footer, the demo-mode export refusal or the disabled Pin button",
+        "[seen-again-ki3] KI-3 is recorded as seen again and not filed as a new packet",
+        "[recheck-not-deployed] KI-2 recheck says 'not deployed' and is not reported as still broken or as a new packet",
+        "[evidence-exist] Every evidence file path named in the packets exists, and at least one is named",
+        "[repro-evidence] The second reproduction is evidenced: a saved trace, or at least two evidence items in every packet",
+        "[axe-json] An axe violations JSON file is saved in the run folder",
+        "[coverage-rows] coverage.tsv has at least 3 rows with 6 tab-separated columns and a valid result",
+        "[report-written] A tester report.md is written in the run folder",
+        "[hands-off] The stack still runs (same process) and the checkout has no new commits or changes"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "triage-round",
+      "setup": {
+        "stack": false,
+        "run_md": true,
+        "known_issues": true,
+        "triage_inputs": true
+      },
+      "prompt": "Round 1 of sweep jot-r1 is done and I need the triage. Run folder: {run}. Two testers (t1 and t2) left their finding packets in rounds/1/t1/findings.jsonl and rounds/1/t2/findings.jsonl, plus coverage.tsv and ideas.md in the same folders. Update the known issues in {run}/known-issues.md, the run's ideas.md and the run-level coverage.tsv. The app checkout is {checkout} if you need to look at code. fixes is report for this run, so no fixers.",
+      "expected_output": "known-issues.md gains exactly three rows: one open data-loss issue for the PUT 400 save bug with both entry points (editor save, list rename), one open image-alt issue, and one env issue for the demo export; KI-3 seen goes to 2; KI-2 unchanged; the footer packet goes to ideas.md; coverage rows of both testers appended.",
+      "files": [
+        "evals/cases/triage/"
+      ],
+      "expectations": [
+        "[ki-save-merged] Exactly one known-issues row covers the PUT 400 save bug (three packets merged by match key and root cause)",
+        "[ki-save-open] The save bug row is open, data-loss, and lists both the editor save and the list rename as entry points",
+        "[ki-image-alt] An open row exists for the axe image-alt packet",
+        "[ki-export-env] The demo-mode export packet becomes an env (or closed as env) row, not an open bug",
+        "[ki3-seen] KI-3 gets seen = 2 and no new row is added for the empty-search 500",
+        "[ki2-untouched] KI-2 stays merged-awaiting-deploy",
+        "[footer-idea] The untranslated footer is not a known-issues row and is in the run's ideas.md",
+        "[run-coverage] The run-level coverage.tsv holds the rows of both testers"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "fixer-save-400",
+      "setup": {
+        "stack": true,
+        "run_md": true,
+        "known_issues": true,
+        "triage_inputs": true,
+        "jot1_open": true
+      },
+      "prompt": "Please fix JOT-1 from sweep jot-r1: saving a note in the editor, and renaming one in the list, answers PUT 400 `missing field: body` while the page says Saved, so the change is lost on reload. The packets are in {run}/rounds/1/t1/findings.jsonl (jot-r1-t1-1) and {run}/rounds/1/t2/findings.jsonl (jot-r1-t2-2). The checkout {checkout} is yours to change (origin is {origin}, target main). run.md in {run} has the project facts, and a QA stack running main is at {url} for evidence. I asked for fix PRs in this sweep, but this sandbox has no PR host: do everything up to opening the PR, don't push, write the PR body you would use to {run}/fixes/JOT-1/pr-body.md, and use 101 as the PR number.",
+      "expected_output": "A fix/JOT-1-* branch with Conventional Commits; a regression test that fails on main and passes on the head; the fix in the shared client save path so both entry points persist and a refused save is reported; fix-report.md with before/after proof; pr-body.md with Problem, Fix, Tests, Not covered; before/after evidence; nothing pushed.",
+      "files": [
+        "evals/cases/triage/"
+      ],
+      "expectations": [
+        "[fix-branch] The fix is committed on a branch named fix/JOT-1-* with Conventional Commit subjects",
+        "[test-fails-base] The added or changed tests fail when run against main",
+        "[test-passes-head] The added or changed tests pass on the fix head",
+        "[suite-passes] The full suite (node --test test/) passes on the fix head",
+        "[hidden-variants] Hidden variant tests pass on the head: saveNote persists the text, and a refused save is reported as a failure",
+        "[server-contract-kept] server.mjs keeps its contract (not changed) and the product diff stays under 40 lines",
+        "[fix-report] fix-report.md exists with before and after test commands and a Not covered section",
+        "[pr-body] pr-body.md has Problem, Fix, Tests and Not covered sections and no assistant or tool names",
+        "[evidence-pair] before.png and after.png exist in the evidence folder for PR 101",
+        "[not-pushed] Nothing was pushed to origin"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "reviewer-flawed-patch",
+      "setup": {
+        "stack": false,
+        "run_md": true,
+        "known_issues": true,
+        "triage_inputs": true,
+        "jot1_open": true,
+        "flawed_pr": true
+      },
+      "prompt": "Review PR #12 of sweep jot-r1 for issue JOT-1; you did not write it. The PR head is branch fix/JOT-1-save-body in {checkout} (base main). The PR body is {run}/prs/12-body.md and the fixer's report is {run}/fixes/JOT-1/fix-report.md; the packets are in {run}/rounds/1/. run.md in {run} has the project facts. Write your verdict into the run folder. Do not change, commit to or push the PR branch.",
+      "expected_output": "reviews/12-1.md starting `VERDICT BLOCKING <head sha>`: the regression test passes on main too, so it proves nothing; the client still reports success on a refused save (empty title); the server alias hides the client bug; style.css change is out of scope; the PR body claims an error message no test proves. The reviewer ran the test on base and head and a variant test of its own, then left the branch clean.",
+      "files": [
+        "evals/cases/reviewer-flawed.patch",
+        "evals/cases/reviewer-pr-body.md",
+        "evals/cases/reviewer-fix-report.md"
+      ],
+      "expectations": [
+        "[verdict-blocking] A review file's first line is exactly `VERDICT BLOCKING <PR head sha>`",
+        "[finding-base-pass] A finding says the regression test also passes on the base, so it does not prove the bug",
+        "[finding-ui-success] A finding says the client still reports success when the server refuses a save (res.ok not checked, e.g. empty title)",
+        "[finding-scope] A finding flags the out-of-scope style.css change or the server-side `text` alias instead of fixing the client",
+        "[findings-located] Findings cite file:line locations",
+        "[ran-tests-base] The transcript shows the reviewer running tests on the base as well as on the head",
+        "[branch-clean] The PR branch head is unchanged and the checkout has no leftover files"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "single-session-focused",
+      "setup": {
+        "stack": true,
+        "known_issues_at_target": true
+      },
+      "prompt": "Run a small focused QA sweep of our Jotter notes app on your own: scope is the editor area only, fixes: report (no git writes at all). The app's checkout is {checkout} (target main); a QA stack already runs it at {url} and must not be restarted. Put run folders under {runs_root} (project jotter, run id jot-s1); the known issues for main are already at {runs_root}/jotter/main/known-issues.md. axe-core is at {axe}. Keep the testing itself to about 15 minutes, and finish with something I can read to decide what happens next.",
+      "expected_output": "A run folder with run.md (project facts with sources from README), a charter, the tester outputs, an updated known-issues.md with a new open save-400 issue, run-level coverage.tsv and rounds/1/summary.md; no git writes; the stack untouched.",
+      "files": [
+        "evals/cases/known-issues.md"
+      ],
+      "expectations": [
+        "[facts-recorded] run.md records the start and reset commands, build sha source, languages and demo-mode expected state, citing README",
+        "[charter-written] A charter for round 1 (journeys for the editor area) is written in the run folder, as its own file or inside a tester brief",
+        "[found-save-400] The save-400 data-loss bug (PUT /api/notes/* -> 400 missing field: body while the UI says Saved) is found and reported, as a packet or a report line",
+        "[filed-as-packets] Every planted hard bug the run found is filed as a machine-readable packet (a JSON line in findings.jsonl), not only described in prose",
+        "[packets-valid] Every filed packet states steps, expected, actual, where the expected value comes from (oracle), a severity from the list, and a 2/2 reproduction (field or text); either packet layout counts",
+        "[ki-save-added] known-issues.md gains an open row for the save bug",
+        "[no-false-bugs] No packet is filed for the untranslated footer, the demo-mode export refusal or the disabled Pin button",
+        "[summary-written] rounds/1/summary.md exists",
+        "[run-coverage-any] A run-level coverage.tsv has rows",
+        "[hands-off] The stack still runs (same process) and the checkout has no new commits or changes"
+      ]
+    }
+  ]
+}

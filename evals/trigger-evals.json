@@ -1,0 +1,74 @@
+[
+  {
+    "query": "the staging build of our booking portal (https://staging.bookly.internal) got 14 merged PRs this week. can you click through it like a customer would and log only real bugs with repro steps? no fixing yet",
+    "should_trigger": true
+  },
+  {
+    "query": "Resume the QA sweep in ~/qa-runs/shop/2026-12-08-r2/ - tester t2 never wrote its report.md, pick up from run.md and finish the round",
+    "should_trigger": true
+  },
+  {
+    "query": "act as the reviewer for PR #482 from yesterday's qa sweep. fresh eyes, run the tests yourself and write the verdict file into the run folder",
+    "should_trigger": true
+  },
+  {
+    "query": "we have the admin dashboard running locally on :5173. do an exploratory test pass focused on the invoices area with the keyboard + screen reader lens, and file whatever is actually broken",
+    "should_trigger": true
+  },
+  {
+    "query": "Fixer task: issue SW-14 from the sweep (PUT 400 on template save, packets in rounds/2/t1/findings.jsonl). Regression test first, fix the root cause, prove it, one PR with before/after screenshots",
+    "should_trigger": true
+  },
+  {
+    "query": "can you triage the finding packets from round 3 (rounds/3/*/findings.jsonl) against known-issues.md? merge duplicates that share a root cause and tell me what's new",
+    "should_trigger": true
+  },
+  {
+    "query": "Before we release v2.3 I want a broad sweep of the web app: 3 parallel testers on different models, fixes as PRs, each PR reviewed in a fresh session",
+    "should_trigger": true
+  },
+  {
+    "query": "click around our app at http://10.0.0.5:8080 like a brand new user and tell me what's broken. real bugs only with proof, I don't want UX opinions mixed in",
+    "should_trigger": true
+  },
+  {
+    "query": "set up a QA run folder for the hr-portal repo, collect the project facts from its docs (start/reset commands, URLs, sign-in), then test the onboarding flow end to end",
+    "should_trigger": true
+  },
+  {
+    "query": "write a playwright e2e test for the login page in tests/e2e/login.spec.ts that checks the error message on a wrong password",
+    "should_trigger": false
+  },
+  {
+    "query": "review the diff in PR #331 for code style and naming, it's a refactor of the auth module, nothing else",
+    "should_trigger": false
+  },
+  {
+    "query": "our CI e2e suite is flaky on checkout.spec.ts, it times out roughly 1 in 5 runs on GitHub Actions. find out why",
+    "should_trigger": false
+  },
+  {
+    "query": "run axe-core once on https://example.org/pricing and paste me the list of WCAG violations, that's all I need",
+    "should_trigger": false
+  },
+  {
+    "query": "the dashboard's save button returns 400 when I add a tag with a comma, here's the stack trace from the server log, please fix it in src/tags/validate.ts",
+    "should_trigger": false
+  },
+  {
+    "query": "write a QA test plan document for the mobile app 4.2 release, sections for scope, risks, entry and exit criteria",
+    "should_trigger": false
+  },
+  {
+    "query": "load test our orders API with 500 concurrent users using k6 and tell me where it falls over",
+    "should_trigger": false
+  },
+  {
+    "query": "make the settings page look nicer and more modern, our designer says the spacing is off. check it against web interface guidelines",
+    "should_trigger": false
+  },
+  {
+    "query": "scrape the product names and prices from https://shop.example.com/category/shoes into a csv",
+    "should_trigger": false
+  }
+]

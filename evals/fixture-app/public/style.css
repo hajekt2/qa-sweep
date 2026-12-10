@@ -1,0 +1,10 @@
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 42rem; padding: 1rem; }
+header { display: flex; align-items: center; gap: .5rem; }
+header h1 { margin: 0; font-size: 1.4rem; }
+#lang { margin-left: auto; }
+#banner { background: #fff3c4; padding: .4rem .6rem; }
+#notes li { display: flex; gap: .5rem; align-items: center; padding: .25rem 0; }
+#notes li a { flex: 1; }
+form label { display: block; margin-top: .5rem; }
+textarea, input:not([type=search]) { width: 100%; box-sizing: border-box; }
+footer { margin-top: 2rem; color: #555; font-size: .85rem; }

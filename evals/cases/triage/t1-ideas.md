@@ -1,0 +1,2 @@
+- Show a confirmation before delete (list, /): one click deletes a note for good.
+- color-contrast: none found; banner text could be darker ({run}/evidence/t1/axe-list-home.json).

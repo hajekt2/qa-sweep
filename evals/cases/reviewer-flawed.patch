@@ -1,0 +1,67 @@
+diff --git a/public/style.css b/public/style.css
+index 104d165..f23637c 100644
+--- a/public/style.css
++++ b/public/style.css
+@@ -2,7 +2,7 @@ body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 42rem; p
+ header { display: flex; align-items: center; gap: .5rem; }
+ header h1 { margin: 0; font-size: 1.4rem; }
+ #lang { margin-left: auto; }
+-#banner { background: #fff3c4; padding: .4rem .6rem; }
++#banner { background: #ffe58a; border-radius: 4px; padding: .4rem .6rem; }
+ #notes li { display: flex; gap: .5rem; align-items: center; padding: .25rem 0; }
+ #notes li a { flex: 1; }
+ form label { display: block; margin-top: .5rem; }
+diff --git a/server.mjs b/server.mjs
+index 063fecb..36f147b 100644
+--- a/server.mjs
++++ b/server.mjs
+@@ -62,9 +62,11 @@ export function createApp({ dataDir, demo = true, sha = buildSha() }) {
+         }
+         if (req.method === 'PUT') {
+           const input = await readJson(req);
+-          if (typeof input.body !== 'string') return send(res, 400, { error: 'missing field: body' });
++          // Older clients send the note text as `text`.
++          const body = input.body ?? input.text;
++          if (typeof body !== 'string') return send(res, 400, { error: 'missing field: body' });
+           if (!input.title) return send(res, 400, { error: 'title is required' });
+-          Object.assign(note, { title: input.title, body: input.body, updated: new Date().toISOString() });
++          Object.assign(note, { title: input.title, body, updated: new Date().toISOString() });
+           await save(db);
+           return send(res, 200, note);
+         }
+diff --git a/test/save.test.mjs b/test/save.test.mjs
+new file mode 100644
+index 0000000..4b2903c
+--- /dev/null
++++ b/test/save.test.mjs
+@@ -0,0 +1,30 @@
++import { test, before, after } from 'node:test';
++import assert from 'node:assert/strict';
++import { mkdtemp, copyFile } from 'node:fs/promises';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import { createApp } from '../server.mjs';
++
++let server;
++let base;
++
++before(async () => {
++  const dataDir = await mkdtemp(join(tmpdir(), 'jotter-save-'));
++  await copyFile(new URL('../seed.json', import.meta.url), join(dataDir, 'db.json'));
++  server = createApp({ dataDir, demo: true, sha: 'test' });
++  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
++  base = `http://127.0.0.1:${server.address().port}`;
++});
++
++after(() => server.close());
++
++test('saving a note keeps its text', async () => {
++  const res = await fetch(`${base}/api/notes/1`, {
++    method: 'PUT',
++    headers: { 'content-type': 'application/json' },
++    body: JSON.stringify({ title: 'Welcome', body: 'Edited text' }),
++  });
++  assert.equal(res.status, 200);
++  const note = await (await fetch(`${base}/api/notes/1`)).json();
++  assert.equal(note.body, 'Edited text');
++});
