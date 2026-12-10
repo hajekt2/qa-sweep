@@ -17,7 +17,7 @@ claude plugin marketplace add hajekt2/qa-sweep
 claude plugin install qa-sweep@qa-sweep
 ```
 
-With ClawHub: `clawhub install qa-sweep`.
+As a Gemini CLI extension: `gemini extensions install https://github.com/hajekt2/qa-sweep`.
 
 Then ask your agent, for example:
 
