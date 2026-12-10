@@ -13,7 +13,7 @@ import { parseArgs } from 'node:util';
 import { grade } from './grade/grade.mjs';
 
 const evalsDir = dirname(fileURLToPath(import.meta.url));
-const skillDefault = resolve(evalsDir, '..');
+const skillDefault = resolve(evalsDir, '../skills/qa-sweep');
 const cases = JSON.parse(await readFile(join(evalsDir, 'evals.json'), 'utf8')).evals;
 
 const git = (cwd, ...args) => execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8', env: gitEnv }).trim();

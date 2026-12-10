@@ -10,6 +10,15 @@ It works with any web app and any agent runner: one plain session, or an orchest
 npx skills add hajekt2/qa-sweep -g
 ```
 
+As a Claude Code plugin:
+
+```bash
+claude plugin marketplace add hajekt2/qa-sweep
+claude plugin install qa-sweep@qa-sweep
+```
+
+With ClawHub: `clawhub install qa-sweep`.
+
 Then ask your agent, for example:
 
 ```text
@@ -33,12 +42,12 @@ It comes from a two-week QA campaign with local models as testers: 161 tester se
 
 ## What it does
 
-| Role         | Gets                                   | Writes                                                                           |
-| ------------ | -------------------------------------- | -------------------------------------------------------------------------------- |
-| Orchestrator | `SKILL.md`                             | `run.md` (parameters, project facts, rounds), `known-issues.md`, round summaries |
-| Tester       | a filled `templates/tester-brief.md`   | findings with two reproductions and hard evidence, coverage rows, a report       |
-| Fixer        | a filled `templates/fixer-brief.md`    | a failing test first, the smallest fix, before/after evidence, one PR            |
-| Reviewer     | a filled `templates/reviewer-brief.md` | `VERDICT CLEAN` or `VERDICT BLOCKING`, after running the tests on base and head  |
+| Role         | Gets                    | Writes                                                                           |
+| ------------ | ----------------------- | -------------------------------------------------------------------------------- |
+| Orchestrator | `SKILL.md` (the skill)  | `run.md` (parameters, project facts, rounds), `known-issues.md`, round summaries |
+| Tester       | a filled tester brief   | findings with two reproductions and hard evidence, coverage rows, a report       |
+| Fixer        | a filled fixer brief    | a failing test first, the smallest fix, before/after evidence, one PR            |
+| Reviewer     | a filled reviewer brief | `VERDICT CLEAN` or `VERDICT BLOCKING`, after running the tests on base and head  |
 
 Main rules:
 
@@ -51,13 +60,13 @@ Main rules:
 
 ## Files
 
-| Path                     | Contents                                                                           |
-| ------------------------ | ---------------------------------------------------------------------------------- |
-| `SKILL.md`               | run parameters, project facts, run folder, known issues, charters, round procedure |
-| `templates/`             | tester, fixer and reviewer briefs, self-contained once filled                      |
-| `references/browser.md`  | every browser and axe command, so the browser tool changes in one file             |
-| `references/qa-build.md` | the optional QA build and a rebuild script outline                                 |
-| `evals/`                 | evals, see below                                                                   |
+| Path                                     | Contents                                                                           |
+| ---------------------------------------- | ---------------------------------------------------------------------------------- |
+| `skills/qa-sweep/SKILL.md`               | run parameters, project facts, run folder, known issues, charters, round procedure |
+| `skills/qa-sweep/templates/`             | tester, fixer and reviewer briefs, self-contained once filled                      |
+| `skills/qa-sweep/references/browser.md`  | every browser and axe command, so the browser tool changes in one file             |
+| `skills/qa-sweep/references/qa-build.md` | the optional QA build and a rebuild script outline                                 |
+| `evals/`                                 | evals, see below; not part of the installed skill                                  |
 
 Requirements: [`playwright-cli`](https://github.com/microsoft/playwright-cli) for the browser, Node.js and npm for axe-core, `git`, and `gh` when fixers open PRs.
 

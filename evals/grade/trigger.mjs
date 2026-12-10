@@ -14,7 +14,7 @@ import { bwrapArgs } from '../harness.mjs';
 const evalsDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { values: o } = parseArgs({
   options: {
-    model: { type: 'string' }, provider: { type: 'string' }, out: { type: 'string' }, skill: { type: 'string', default: resolve(evalsDir, '..') },
+    model: { type: 'string' }, provider: { type: 'string' }, out: { type: 'string' }, skill: { type: 'string', default: resolve(evalsDir, '../skills/qa-sweep') },
     runs: { type: 'string', default: '1' }, concurrency: { type: 'string', default: '3' }, timeout: { type: 'string', default: '300' },
     calls: { type: 'string', default: '5' }, distractors: { type: 'string' }, threshold: { type: 'string', default: '0.5' },
   },

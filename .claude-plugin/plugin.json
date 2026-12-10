@@ -1,0 +1,10 @@
+{
+  "name": "qa-sweep",
+  "description": "Exploratory browser QA of a running web app: proven bug reports, small fix PRs and reviews that run the tests. All state in plain files, for one session or an orchestrator with sub-agents.",
+  "version": "1.0.0",
+  "author": { "name": "Tomas Hajek", "url": "https://github.com/hajekt2" },
+  "homepage": "https://github.com/hajekt2/qa-sweep",
+  "repository": "https://github.com/hajekt2/qa-sweep",
+  "license": "MIT",
+  "keywords": ["qa", "testing", "browser", "playwright", "accessibility", "code-review"]
+}

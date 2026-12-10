@@ -46,7 +46,7 @@ node harness.mjs run --iteration $W --model <provider>/<model> \
 
 Each run runs in a `bwrap` sandbox: agents search the disk for skills and earlier runs, so the sandbox hides the results tree, this repository, other skills (`~/.agents`, `~/.claude`, `~/.codex`), agent sessions and network mounts (`/mnt`, `/media`) behind empty mounts, gives the run its own `/tmp` and process namespace, and binds back only the workspace, the skill copy and axe. Set `QA_EVAL_HIDE` (colon-separated paths) to replace the hidden home-folder list, for example to add other checkouts of this repository; `--no-sandbox` turns it off. `grading.json` counts tool calls that still reach outside the task under `execution_metrics.peeks`.
 
-Each run lands in `$W/<model>/eval-<case>/<config>/run-<n>/`: `ws/` (the agent's workspace: app repo, stack, run folder), `prompt.md`, `transcript.jsonl`, `timing.json` (wall time, tokens), `grading.json`, `outputs/` (flat copy for the viewer). The harness copies the skill without `evals/`, so the agent never sees the answer key. Re-grade after a grader change with `harness.mjs grade` and the same options.
+Each run lands in `$W/<model>/eval-<case>/<config>/run-<n>/`: `ws/` (the agent's workspace: app repo, stack, run folder), `prompt.md`, `transcript.jsonl`, `timing.json` (wall time, tokens), `grading.json`, `outputs/` (flat copy for the viewer). The skill lives in `../skills/qa-sweep/`, apart from the evals, so the agent never sees the answer key. Re-grade after a grader change with `harness.mjs grade` and the same options.
 
 **Another runner.** The default runner is `pi -p --no-session --no-context-files --no-skills --no-extensions --no-mcp --tools read,bash,edit,write --model <m> --mode json [--skill <copy>]`. Add `--provider <name>` when the model id exists under several providers. A run that ends on a provider error (429, 5xx, overload) is retried once after 60 s; `timing.json` keeps the first error. For any other CLI pass `--runner-cmd` with `{model}`, `{skill_dir}` (empty without the skill) and `{prompt_file}`; it runs in the workspace. Token counts come only from pi's JSON output.
 
@@ -62,10 +62,10 @@ python eval-viewer/generate_review.py $W/<model> --skill-name qa-sweep --benchma
 
 ## Compare two skill versions
 
-Copy the old version out of git first (`mkdir -p /tmp/old/qa-sweep && git archive <sha> | tar -x -C /tmp/old/qa-sweep`), then run both versions and the baseline in one batch, so they share the same load. A config `name=<folder>` loads that skill folder; `without_skill` loads none:
+Copy the old version out of git first (`git archive <sha> skills/qa-sweep | tar -x -C /tmp/old --strip-components=1`), then run both versions and the baseline in one batch, so they share the same load. A config `name=<folder>` loads that skill folder; `without_skill` loads none:
 
 ```bash
-node harness.mjs run --iteration $W --model <m> --configs new_skill=..,old_skill=/tmp/old/qa-sweep,without_skill
+node harness.mjs run --iteration $W --model <m> --configs new_skill=../skills/qa-sweep,old_skill=/tmp/old/qa-sweep,without_skill
 ```
 
 `aggregate_benchmark.py` sorts config names and computes the delta between the first two, so here it reads `new_skill - old_skill`; the baseline appears in the summary. Run each config at least twice (`--run 2`) before trusting a difference: local models vary a lot between runs.

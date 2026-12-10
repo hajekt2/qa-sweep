@@ -1,0 +1,15 @@
+{
+  "name": "qa-sweep",
+  "description": "The qa-sweep skill: exploratory browser QA of a running web app.",
+  "owner": {
+    "name": "Tomas Hajek",
+    "url": "https://github.com/hajekt2"
+  },
+  "plugins": [
+    {
+      "name": "qa-sweep",
+      "source": "./",
+      "description": "Exploratory browser QA of a running web app: proven bug reports, small fix PRs and reviews that run the tests."
+    }
+  ]
+}
